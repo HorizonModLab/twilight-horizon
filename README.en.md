@@ -1,6 +1,8 @@
+![Twilight · HorizonModLab](docs/art/cover.png)
+
 # Twilight Horizon 0.8.1
 
-[Русский](README.md) · [Catalog](https://github.com/HorizonModLab/horizon-mods) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues)
+[Download 0.8.1](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.1) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
 
 An independent forest dimension with a map and 11 guardian challenges. This patch fixes entity sprite lookup and keeps models visible when individual textures are missing.
 

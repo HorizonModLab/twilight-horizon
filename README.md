@@ -1,6 +1,8 @@
+![Twilight · HorizonModLab](docs/art/cover.png)
+
 # Twilight Horizon 0.8.1 · Семь этапов после первой экспедиции
 
-[English guide](README.en.md) · [HorizonModLab](https://github.com/HorizonModLab/horizon-mods)
+[Скачать 0.8.1](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.1) · [English](README.en.md) · [Сообщить об ошибке](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [Все моды](https://github.com/HorizonModLab/horizon-mods/blob/main/README.ru.md)
 
 В 0.8.1 исправлен поиск текстур существ в атласе Horizon. При отсутствии текстуры деталь сохраняет форму и цвет.
 
