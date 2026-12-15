@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "twilight_horizon:vigil_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:knight_boots",
+    "count": 1
+  }
+}

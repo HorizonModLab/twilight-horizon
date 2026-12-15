@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": "twilight_horizon:morel_shard",
+    "G": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "twilight_horizon:life_charm",
+    "count": 1
+  }
+}

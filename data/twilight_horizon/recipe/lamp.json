@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "L"
+  ],
+  "key": {
+    "S": "twilight_horizon:cloud_shard",
+    "L": "minecraft:lantern"
+  },
+  "result": {
+    "id": "twilight_horizon:lamp",
+    "count": 1
+  }
+}

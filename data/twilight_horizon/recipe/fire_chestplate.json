@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M M",
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": "twilight_horizon:cinder_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:fire_chestplate",
+    "count": 1
+  }
+}

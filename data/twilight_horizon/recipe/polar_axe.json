@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    "MS",
+    " S"
+  ],
+  "key": {
+    "M": "twilight_horizon:aurora_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:polar_axe",
+    "count": 1
+  }
+}

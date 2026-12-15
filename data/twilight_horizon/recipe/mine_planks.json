@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W"
+  ],
+  "key": {
+    "W": "twilight_horizon:mine_log"
+  },
+  "result": {
+    "id": "twilight_horizon:mine_planks",
+    "count": 4
+  }
+}

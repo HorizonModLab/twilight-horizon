@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": "twilight_horizon:life_charm"
+  },
+  "result": {
+    "id": "twilight_horizon:life_charm_2",
+    "count": 1
+  }
+}

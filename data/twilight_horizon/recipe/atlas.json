@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "FCF",
+    " P "
+  ],
+  "key": {
+    "F": "minecraft:glowstone_dust",
+    "C": "minecraft:compass",
+    "P": "minecraft:paper"
+  },
+  "result": {
+    "id": "twilight_horizon:atlas",
+    "count": 1
+  }
+}

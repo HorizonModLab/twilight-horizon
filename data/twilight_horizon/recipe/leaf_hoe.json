@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    " S",
+    " S"
+  ],
+  "key": {
+    "M": "twilight_horizon:briar_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:leaf_hoe",
+    "count": 1
+  }
+}

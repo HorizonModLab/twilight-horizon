@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M",
+    "S",
+    "S"
+  ],
+  "key": {
+    "M": "twilight_horizon:roots_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:ironwood_shovel",
+    "count": 1
+  }
+}

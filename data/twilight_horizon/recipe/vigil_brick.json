@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SMS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone_bricks",
+    "M": "twilight_horizon:vigil_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:vigil_brick",
+    "count": 8
+  }
+}

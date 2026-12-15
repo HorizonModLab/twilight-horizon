@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": "twilight_horizon:roots_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:ironwood_leggings",
+    "count": 1
+  }
+}

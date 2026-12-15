@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "MCM",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "M": "twilight_horizon:morel_shard",
+    "C": "minecraft:crafting_table"
+  },
+  "result": {
+    "id": "twilight_horizon:unweaver",
+    "count": 1
+  }
+}

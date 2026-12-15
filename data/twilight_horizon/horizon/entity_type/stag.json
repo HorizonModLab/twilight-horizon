@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:wolf",
+  "attributes": {
+    "minecraft:max_health": 18.0,
+    "minecraft:movement_speed": 0.29
+  },
+  "sounds": {
+    "ambient": "none",
+    "hurt": "none",
+    "death": "none"
+  }
+}

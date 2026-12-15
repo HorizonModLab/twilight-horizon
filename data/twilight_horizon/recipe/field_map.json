@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "GQG",
+    " P "
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "G": "twilight_horizon:glow",
+    "Q": "twilight_horizon:quill"
+  },
+  "result": {
+    "id": "twilight_horizon:atlas",
+    "count": 1
+  }
+}

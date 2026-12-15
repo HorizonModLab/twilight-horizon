@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WMW",
+    "WWW"
+  ],
+  "key": {
+    "W": "twilight_horizon:time_planks",
+    "M": "twilight_horizon:mirror_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:time_heart",
+    "count": 1
+  }
+}

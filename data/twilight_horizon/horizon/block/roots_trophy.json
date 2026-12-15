@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "hardness": 1.0,
+    "requires_tool": false,
+    "occludes": false,
+    "sounds": "minecraft:stone"
+  }
+}

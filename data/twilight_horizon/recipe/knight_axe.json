@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    "MS",
+    " S"
+  ],
+  "key": {
+    "M": "twilight_horizon:vigil_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:knight_axe",
+    "count": 1
+  }
+}

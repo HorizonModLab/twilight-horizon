@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M",
+    "B"
+  ],
+  "key": {
+    "M": "twilight_horizon:roots_shard",
+    "B": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "id": "twilight_horizon:beans",
+    "count": 1
+  }
+}

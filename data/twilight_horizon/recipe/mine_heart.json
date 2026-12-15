@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WMW",
+    "WWW"
+  ],
+  "key": {
+    "W": "twilight_horizon:mine_planks",
+    "M": "twilight_horizon:roots_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:mine_heart",
+    "count": 1
+  }
+}

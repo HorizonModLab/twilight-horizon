@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM",
+    " S",
+    " S"
+  ],
+  "key": {
+    "M": "twilight_horizon:rime_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:snow_hoe",
+    "count": 1
+  }
+}

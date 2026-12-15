@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "R"
+  ],
+  "key": {
+    "S": "twilight_horizon:vigil_shard",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "twilight_horizon:trap",
+    "count": 1
+  }
+}

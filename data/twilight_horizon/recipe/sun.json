@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    " S ",
+    " B "
+  ],
+  "key": {
+    "M": "twilight_horizon:dawn_shard",
+    "S": "twilight_horizon:mirror_shard",
+    "B": "minecraft:stick"
+  },
+  "result": {
+    "id": "twilight_horizon:sun",
+    "count": 1
+  }
+}

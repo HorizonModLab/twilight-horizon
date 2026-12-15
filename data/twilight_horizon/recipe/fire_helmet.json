@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "M M"
+  ],
+  "key": {
+    "M": "twilight_horizon:cinder_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:fire_helmet",
+    "count": 1
+  }
+}

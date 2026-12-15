@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "twilight_horizon:venison",
+  "result": {
+    "id": "twilight_horizon:roast"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

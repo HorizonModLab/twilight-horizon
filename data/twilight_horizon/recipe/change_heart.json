@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WMW",
+    "WWW"
+  ],
+  "key": {
+    "W": "twilight_horizon:change_planks",
+    "M": "twilight_horizon:briar_shard"
+  },
+  "result": {
+    "id": "twilight_horizon:change_heart",
+    "count": 1
+  }
+}

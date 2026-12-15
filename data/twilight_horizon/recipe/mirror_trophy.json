@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": "twilight_horizon:mirror_shard",
+    "S": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "twilight_horizon:mirror_trophy",
+    "count": 1
+  }
+}

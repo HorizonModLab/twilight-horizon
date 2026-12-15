@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": "twilight_horizon:chitin"
+  },
+  "result": {
+    "id": "twilight_horizon:briar_brick",
+    "count": 4
+  }
+}
