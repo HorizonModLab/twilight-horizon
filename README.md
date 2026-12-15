@@ -1,14 +1,16 @@
 ![Twilight · HorizonModLab](docs/art/cover.png)
 
-# Twilight Horizon 0.8.1 · Семь этапов после первой экспедиции
+# Twilight Horizon 0.8.2 · Семь этапов после первой экспедиции
 
-[Скачать 0.8.1](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.1) · [English](README.en.md) · [Сообщить об ошибке](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [Все моды](https://github.com/HorizonModLab/horizon-mods/blob/main/README.ru.md)
+[Скачать 0.8.2](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.2) · [English](README.en.md) · [Сообщить об ошибке](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [Все моды](https://github.com/HorizonModLab/horizon-mods/blob/main/README.ru.md)
+
+**Horizon Stable · 13.12.2026 · `7ec3f5b` · Minecraft 26.3**
 
 В 0.8.1 исправлен поиск текстур существ в атласе Horizon. При отсутствии текстуры деталь сохраняет форму и цвет.
 
 Самостоятельная адаптация для Horizon, Minecraft 26.3. В этой сборке есть отдельное измерение, карта, 11 испытаний с хранителями, 10 видов дополнительных находок, магические деревья и снаряжение. Код, модели существ, планировка и финал созданы для Horizon. Используются материалы установленной игры. Мир и прогресс из Java-мода не импортируются. Различия и статус проверок указаны в PARITY-RU.md.
 
-**Это тестовая сборка.** Для первого запуска лучше создать отдельный мир. Установи только версию 0.8.1. Промежуточные версии не нужны.
+**Это тестовая сборка.** Для первого запуска лучше создать отдельный мир. Установи только версию 0.8.2. Промежуточные версии не нужны.
 
 ## Установка на Windows
 

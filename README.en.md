@@ -1,8 +1,10 @@
 ![Twilight · HorizonModLab](docs/art/cover.png)
 
-# Twilight Horizon 0.8.1
+# Twilight Horizon 0.8.2
 
-[Download 0.8.1](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.1) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
+[Download 0.8.2](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.2) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
+
+**Horizon Stable · 13.12.2026 · `7ec3f5b` · Minecraft 26.3**
 
 An independent forest dimension with a map and 11 guardian challenges. This patch fixes entity sprite lookup and keeps models visible when individual textures are missing.
 
@@ -34,4 +36,4 @@ cargo horizon-mod check target/horizon-mod/twilight_horizon.hmod
 python3 scripts/bundle.py
 ```
 
-The manifest pins Horizon revision `f4216ecd81025f6749d16a7eeee58aed6bc058a5`. The official SDK must be available to use these commands. The first packages were checked on Linux with local tools, with WIT generation and named Unicode lookup for SNBT disabled, and without registry signature verification by the local packager. Windows gameplay and dedicated servers still need testing.
+Select **Stable** in Horizon Launcher. The build identifier is `nightly-2026-12-13-7ec3f5b`. This version targets the official SDK for `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` and Rust 1.99.1. Windows gameplay and dedicated server testing are pending.
