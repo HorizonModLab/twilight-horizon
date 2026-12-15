@@ -1,6 +1,6 @@
 id = "twilight_horizon"
 name = "Twilight Horizon"
-version = "0.8.2"
+version = "0.8.3"
 description = "Twilight Horizon"
 api = "0.2"
 side = "both"

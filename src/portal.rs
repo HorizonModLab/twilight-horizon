@@ -42,7 +42,7 @@ static GATES: AttachmentType<Compound> = AttachmentType {
 fn key([x, y, z]: Pos) -> String {
     format!("{x}_{y}_{z}")
 }
-fn read(h: &dyn ServerHost, l: LevelRef, v: Pos) -> String {
+pub(super) fn read(h: &dyn ServerHost, l: LevelRef, v: Pos) -> String {
     let Some(state) = l.block_state(h, v) else {
         return String::new();
     };
@@ -57,7 +57,7 @@ fn read(h: &dyn ServerHost, l: LevelRef, v: Pos) -> String {
 fn candidates([x, y, z]: Pos) -> [Pos; 4] {
     [[x, y, z], [x - 1, y, z], [x, y, z - 1], [x - 1, y, z - 1]]
 }
-fn check([x, y, z]: Pos, mut at: impl FnMut(Pos) -> String) -> bool {
+pub(super) fn check([x, y, z]: Pos, mut at: impl FnMut(Pos) -> String) -> bool {
     (-1..=2).all(|dx| {
         (-1..=2).all(|dz| {
             let pos = [x + dx, y, z + dz];
@@ -86,12 +86,29 @@ fn locate(h: &dyn ServerHost, l: LevelRef, [x, y, z]: Pos) -> Option<Pos> {
 fn centre([x, y, z]: Pos) -> [f64; 3] {
     [x as f64 + 1., y as f64 + 1., z as f64 + 1.]
 }
-fn step_in(h: &mut dyn ServerHost, l: LevelRef, p: PlayerRef, [x, y, z]: Pos) {
-    let spot = [x - 1, y + 1, z];
-    if read(h, l, [x - 1, y + 2, z]) != "minecraft:air" {
-        let _ = p.action_bar(h, Text::literal("Освободи место над западным краем пруда."));
-        return;
+pub(super) const BLOCKED: &str = "Освободи место над одним из цветов для возврата.";
+pub(super) fn edges([x, y, z]: Pos) -> impl Iterator<Item = Pos> {
+    (-1..=2).flat_map(move |dx| {
+        (-1..=2).filter_map(move |dz| {
+            (!(0..=1).contains(&dx) || !(0..=1).contains(&dz)).then_some([x + dx, y + 1, z + dz])
+        })
+    })
+}
+pub(super) fn return_spot(
+    base: Pos,
+    preferred: Pos,
+    mut clear: impl FnMut(Pos) -> bool,
+) -> Option<Pos> {
+    if clear(preferred) {
+        return Some(preferred);
     }
+    edges(base).filter(|q| *q != preferred).find(|&q| clear(q))
+}
+fn step_in(h: &mut dyn ServerHost, l: LevelRef, p: PlayerRef, base @ [x, y, z]: Pos) {
+    let Some(spot) = return_spot(base, [x - 1, y + 1, z], |q| safe(h, l, q)) else {
+        let _ = p.action_bar(h, Text::literal(BLOCKED));
+        return;
+    };
     let holder = Holder::Player(p.uuid());
     let Ok(mut d) = TRIP.get(h, holder) else {
         return;
@@ -166,17 +183,19 @@ pub fn tick(h: &mut dyn ServerHost, p: PlayerRef, l: LevelRef, t: i64) {
             .position(h)
             .map(|p| p.map(|v| v.floor() as i32))
             .and_then(|at| {
-                if read(h, l, at) == "minecraft:water" {
-                    locate(h, l, at)
-                } else {
-                    None
-                }
+                // A floating item may straddle the water surface.
+                matches!(
+                    read(h, l, at).as_str(),
+                    "minecraft:water" | "minecraft:air" | "minecraft:cave_air"
+                )
+                .then(|| locate(h, l, at))
+                .flatten()
             })
         else {
             continue;
         };
         let k = key(base).as_str().into();
-        if gates.contains_key(&k) {
+        if gates.contains_key(&k) || !edges(base).any(|q| safe(h, l, q)) {
             continue;
         }
         gates.insert(k, Tag::IntArray(base.to_vec()));
@@ -230,4 +249,23 @@ mod tests {
         assert_ne!(key([-1, 64, 3]), key([1, 64, 3]));
         assert_ne!(key([1, 64, 3]), key([1, 63, 3]));
     }
+}
+
+#[test]
+fn obstructed_rim_uses_only_a_safe_flower() {
+    let base = [-14, 67, -6];
+    let west = [-15, 68, -6];
+    let far = [-12, 68, -4];
+    assert_eq!(return_spot(base, west, |_| true), Some(west));
+    assert_eq!(return_spot(base, west, |q| q == far), Some(far));
+    let mut visited = std::collections::BTreeSet::new();
+    assert_eq!(
+        return_spot(base, west, |q| {
+            assert!(visited.insert(q));
+            false
+        }),
+        None
+    );
+    assert_eq!(visited.len(), 12);
+    assert!(!visited.contains(&[-14, 68, -6]));
 }

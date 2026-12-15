@@ -57,26 +57,10 @@ fn rim(s: &str) -> bool {
         "minecraft:grass_block" | "minecraft:dirt" | "minecraft:podzol" | "minecraft:moss_block"
     )
 }
-fn pool([x, y, z]: Pos, mut at: impl FnMut(Pos) -> String) -> bool {
-    for i in -1..=2 {
-        for j in -1..=2 {
-            if (0..=1).contains(&i) && (0..=1).contains(&j) {
-                continue;
-            }
-            let (u, v) = (x - i, z - j);
-            if (0..2).all(|a| (0..2).all(|b| at([u + a, y - 1, v + b]) == "minecraft:water"))
-                && (-1..=2).all(|a| {
-                    (-1..=2).all(|b| {
-                        ((0..=1).contains(&a) && (0..=1).contains(&b))
-                            || (rim(&at([u + a, y - 1, v + b])) && flower(&at([u + a, y, v + b])))
-                    })
-                })
-            {
-                return true;
-            }
-        }
-    }
-    false
+fn pool([x, y, z]: Pos, mut at: impl FnMut(Pos) -> String) -> Option<Pos> {
+    portal::edges([0, 0, 0])
+        .map(|[dx, _, dz]| [x - dx, y - 1, z - dz])
+        .find(|&base| portal::check(base, &mut at))
 }
 fn home(data: &Compound) -> Option<Pos> {
     let Tag::IntArray(p) = data.get(&"home".into())? else {
@@ -109,6 +93,40 @@ fn landing([x, y, z]: Pos, mut clear: impl FnMut(Pos) -> bool) -> Option<Pos> {
     }
     None
 }
+fn safe(h: &dyn ServerHost, level: mod_api::LevelRef, [x, y, z]: Pos) -> bool {
+    if !level.is_loaded(h, [x, y, z]) {
+        return false;
+    }
+    let air = |height| {
+        level.block(h, [x, height, z]).is_some_and(|b| {
+            let id = b.id(h);
+            matches!(
+                id.as_str(),
+                "minecraft:air" | "minecraft:cave_air" | "minecraft:fern" | "minecraft:short_grass"
+            ) || flower(&id)
+        })
+    };
+    if !air(y) || !air(y + 1) {
+        return false;
+    }
+    let Some(base) = level.block(h, [x, y - 1, z]) else {
+        return false;
+    };
+    if matches!(
+        base.id(h).as_str(),
+        "minecraft:magma_block"
+            | "minecraft:campfire"
+            | "minecraft:soul_campfire"
+            | "minecraft:cactus"
+            | "minecraft:powder_snow"
+    ) {
+        return false;
+    }
+    let (u, v, w) = (x as f64 + 0.5, y as f64, z as f64 + 0.5);
+    level.has_collisions(h, [u - 0.1, v - 0.05, w - 0.1, u + 0.1, v, w + 0.1]) == Some(true)
+        && level.has_collisions(h, [u - 0.31, v, w - 0.31, u + 0.31, v + 1.9, w + 0.31])
+            == Some(false)
+}
 fn adjust(h: &mut dyn ServerHost, p: PlayerRef, at: Pos) {
     let Some(level) = p.entity().level(h) else {
         return;
@@ -116,43 +134,8 @@ fn adjust(h: &mut dyn ServerHost, p: PlayerRef, at: Pos) {
     if p.entity().block_position(h) != Some(at) || !level.is_loaded(h, at) {
         return;
     }
-    let free = landing(at, |[x, y, z]| {
-        if !level.is_loaded(h, [x, y, z]) {
-            return false;
-        }
-        let air = |height| {
-            level.block(h, [x, height, z]).is_some_and(|b| {
-                let id = b.id(h);
-                matches!(
-                    id.as_str(),
-                    "minecraft:air"
-                        | "minecraft:cave_air"
-                        | "minecraft:fern"
-                        | "minecraft:short_grass"
-                ) || flower(&id)
-            })
-        };
-        if !air(y) || !air(y + 1) {
-            return false;
-        }
-        let Some(base) = level.block(h, [x, y - 1, z]) else {
-            return false;
-        };
-        if matches!(
-            base.id(h).as_str(),
-            "minecraft:magma_block"
-                | "minecraft:campfire"
-                | "minecraft:soul_campfire"
-                | "minecraft:cactus"
-                | "minecraft:powder_snow"
-        ) {
-            return false;
-        }
-        let (u, v, w) = (x as f64 + 0.5, y as f64, z as f64 + 0.5);
-        level.has_collisions(h, [u - 0.1, v - 0.05, w - 0.1, u + 0.1, v, w + 0.1]) == Some(true)
-            && level.has_collisions(h, [u - 0.31, v, w - 0.31, u + 0.31, v + 1.9, w + 0.31])
-                == Some(false)
-    });
+    let free = landing(at, |q| safe(h, level, q));
+
     if let Some([x, y, z]) = free.filter(|q| *q != at) {
         p.entity()
             .teleport_to(h, [x as f64 + 0.5, y as f64, z as f64 + 0.5], None);
@@ -225,23 +208,10 @@ fn interact(
     if stack.is_none() && TRIP.has(h, holder) != Ok(true) {
         return None;
     }
-    if !pool(pos, |v| {
-        let Some(state) = level.block_state(h, v) else {
-            return String::new();
-        };
-        let s = state.block().id(h);
-        if s == "minecraft:water"
-            && state.property(&h.block_states(), "level").ok().flatten() != Some("0")
-        {
-            return String::new();
-        }
-        s
-    }) {
-        return None;
-    }
-    if level.block(h, [pos[0], pos[1] + 1, pos[2]])?.id(h) != "minecraft:air" {
-        return Some("Освободи место над цветком для возврата.");
-    }
+    let base = pool(pos, |q| portal::read(h, level, q))?;
+    let Some(pos) = portal::return_spot(base, pos, |q| safe(h, level, q)) else {
+        return Some(portal::BLOCKED);
+    };
     let mut data = TRIP.get(h, holder).ok()?;
     let paid = home(&data).is_some();
     if !paid && stack.is_none() {
@@ -511,7 +481,7 @@ mod tests {
         for i in -1..=2 {
             for j in -1..=2 {
                 assert_eq!(
-                    pool([i, 1, j], pond),
+                    pool([i, 1, j], pond).is_some(),
                     i == -1 || i == 2 || j == -1 || j == 2
                 );
             }
@@ -520,11 +490,7 @@ mod tests {
     #[test]
     fn missing_ring_or_water() {
         for p in [[0, 0, 1], [2, 1, -1], [-1, 0, 2]] {
-            assert!(!pool([-1, 1, 1], |q| if q == p {
-                String::new()
-            } else {
-                pond(q)
-            }));
+            assert!(pool([-1, 1, 1], |q| if q == p { String::new() } else { pond(q) }).is_none());
         }
     }
     #[test]

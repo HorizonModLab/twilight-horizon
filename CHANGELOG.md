@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.3
+
+If the preferred flower is obstructed, the portal looks for a safe return point elsewhere on the rim. It keeps the diamond when the entire rim is blocked and detects diamonds floating at the surface.
+
+Если над цветком мало места, портал ищет свободную точку возврата на другом краю пруда. Если весь край перекрыт, алмаз не расходуется. Портал распознаёт алмаз у поверхности воды.
+
 ## 0.8.2
 
 Rebuilt for Horizon Stable `7ec3f5b` with the official SDK. Replace the old package and rebuild the instance.

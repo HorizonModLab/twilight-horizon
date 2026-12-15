@@ -1,10 +1,12 @@
 ![Twilight · HorizonModLab](docs/art/cover.png)
 
-# Twilight Horizon 0.8.2
+# Twilight Horizon 0.8.3
 
-[Download 0.8.2](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.2) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
+[Download 0.8.3](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.3) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
 
 **Horizon Stable · 13.12.2026 · `7ec3f5b` · Minecraft 26.3**
+
+If the preferred flower is obstructed, the portal looks for a safe return point elsewhere on the rim. It keeps the diamond when the entire rim is blocked and detects diamonds floating at the surface.
 
 An independent forest dimension with a map and 11 guardian challenges. This patch fixes entity sprite lookup and keeps models visible when individual textures are missing.
 
