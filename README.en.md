@@ -1,8 +1,8 @@
 ![Twilight · HorizonModLab](docs/art/cover.png)
 
-# Twilight Horizon 0.8.3
+# Twilight Horizon 0.8.4
 
-[Download 0.8.3](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.3) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
+[Download 0.8.4](https://github.com/HorizonModLab/twilight-horizon/releases/tag/v0.8.4) · [Русский](README.md) · [Report an issue](https://github.com/HorizonModLab/twilight-horizon/issues/new/choose) · [All mods](https://github.com/HorizonModLab/horizon-mods)
 
 **Horizon Stable · 13.12.2026 · `7ec3f5b` · Minecraft 26.3**
 
@@ -31,8 +31,8 @@ Use Rust with the 2024 edition, Python 3.11 or newer and `cargo-horizon-mod`. Fo
 ```sh
 cargo horizon-mod check
 cargo fmt --check
-cargo test --lib
-cargo clippy --all-targets -- -D warnings
+cargo test --lib --features horizon-mod-api/testing
+cargo clippy --all-targets --features horizon-mod-api/testing -- -D warnings
 cargo horizon-mod build
 cargo horizon-mod check target/horizon-mod/twilight_horizon.hmod
 python3 scripts/bundle.py

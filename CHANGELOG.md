@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.4
+
+Fixed `E_NATIVE_FEATURES` in Horizon Launcher 0.2.110. SDK test features are enabled only by the test command.
+
+Исправлена ошибка сборки `E_NATIVE_FEATURES` в Horizon Launcher 0.2.110. Тестовые функции SDK теперь включаются только командой запуска тестов.
+
 ## 0.8.3
 
 If the preferred flower is obstructed, the portal looks for a safe return point elsewhere on the rim. It keeps the diamond when the entire rim is blocked and detects diamonds floating at the surface.
